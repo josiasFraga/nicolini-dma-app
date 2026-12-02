@@ -98,8 +98,8 @@ android {
         applicationId "com.nicolini"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 10
-        versionName "5"
+        versionCode 20
+        versionName "20"
         missingDimensionStrategy 'react-native-camera', 'general'
     }
 

@@ -4,14 +4,7 @@ import { Button, Input } from 'react-native-elements';
 
 import PickerSearchableMercadoriasPadaria from '@components/Forms/Fields/PickerSearchableMercadoriasPadaria';
 import COLORS from '@constants/colors';
-
-/* ------------- máscara simples para “000.000,000” ------------- */
-const formatDecimal = (raw) => {
-  const numbers = raw.replace(/[^\d]/g, '');        // somente números
-  const padded = numbers.padStart(4, '0').slice(-9); // no máx. 9 dígitos (6 + 3)
-  const parteInteira = padded.slice(0, -3).replace(/^0+(?=\d)/, '');
-  return `${parteInteira},${padded.slice(-3)}`;
-};
+import formatKgInput from '@helpers/formatKgInput';
 
 /* -------- linha reutilizável (Saída / Entrada) -------- */
 const LineItem = memo(({ idx, label, formik }) => {
@@ -43,7 +36,12 @@ const LineItem = memo(({ idx, label, formik }) => {
       <Input
         label="Quantidade em Kg"
         value={formik.values[idx].kg}
-        onChangeText={(txt) => formik.setFieldValue(fieldKg, formatDecimal(txt))}
+        onChangeText={(txt) => {
+          const formatted = formatKgInput(txt);
+          if (formatted !== null) {
+            formik.setFieldValue(fieldKg, formatted);
+          }
+        }}
         onBlur={() => formik.setFieldTouched(fieldKg)}
         errorMessage={formik.touched[idx]?.kg && formik.errors[idx]?.kg}
         keyboardType="decimal-pad"

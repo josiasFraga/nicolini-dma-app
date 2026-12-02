@@ -6,6 +6,7 @@ import GlobalStyle from '@styles/global';
 
 import PickerSearchableMercadoriasHorti from '@components/Forms/Fields/PickerSearchableMercadoriasHorti';
 import PickerSearchableMercadoriasPadaria from '@components/Forms/Fields/PickerSearchableMercadoriasPadaria';
+import formatKgInput from '@helpers/formatKgInput';
 
 export default function FormReadProductions(props) {
 
@@ -16,30 +17,10 @@ export default function FormReadProductions(props) {
 	const app_product_id = props.app_product_id;
 
 	const handleDecimalInputChange = (name, value) => {
-		// Remove todos os caracteres que não sejam números
-		let numericValue = value.replace(/[^\d]/g, '');
-		
-		// Remove zeros à esquerda
-		numericValue = numericValue.replace(/^0+/, '');
-
-		// Adiciona zeros à esquerda se necessário para garantir pelo menos quatro dígitos
-		while (numericValue.length < 4) {
-		numericValue = '0' + numericValue;
+		const formattedValue = formatKgInput(value);
+		if (formattedValue !== null) {
+			formik.setFieldValue(name, formattedValue);
 		}
-
-		// Limita a 9 caracteres no total (6 antes da vírgula e 3 após a vírgula)
-		if (numericValue.length > 9) {
-		numericValue = numericValue.slice(-9);
-		}
-
-		// Formata a string com a vírgula antes dos três últimos dígitos
-		let formattedValue = numericValue.slice(0, -3) + ',' + numericValue.slice(-3);
-		
-		// Remove zeros à esquerda, exceto se for o último zero antes da vírgula
-		formattedValue = formattedValue.replace(/^0+(?=\d)/, '');
-
-		// Atualiza o valor no Formik
-		formik.setFieldValue(name, formattedValue);
 	};
 
 	const handleBlurGoodCode = () => {
